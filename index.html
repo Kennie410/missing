@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Animated Gradient Cards</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+        background: #f2f2f2; /* SAME AS FIRST */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+    }
+
+    .container {
+        display: flex;
+        gap: 40px;
+    }
+
+    .card-wrapper {
+        position: relative;
+        width: 300px;
+        height: 220px;
+        border-radius: 18px;
+        overflow: hidden;
+        animation: float 4s ease-in-out infinite;
+    }
+
+    .card-wrapper:nth-child(2) {
+        animation-delay: 2s;
+    }
+
+    /* BRIGHT & THICK rotating gradient border */
+    .card-wrapper::before {
+        content: "";
+        position: absolute;
+        inset: -6px;
+        background: conic-gradient(
+            from 0deg,
+            #ff004c,
+            #ffb300,
+            #00e5ff,
+            #8cff00,
+            #ff004c
+        );
+        animation: spin 2.5s linear infinite;
+        filter: blur(0.3px);
+    }
+
+    /* inner background mask */
+    .card-wrapper::after {
+        content: "";
+        position: absolute;
+        inset: 6px;
+        background: #ffffff;
+        border-radius: 14px;
+        z-index: 0;
+    }
+
+    .card {
+        position: relative;
+        z-index: 1;
+        padding: 25px;
+        text-align: center;
+        color: #333;
+    }
+
+    .card h2 {
+        margin-top: 10px;
+        font-size: 26px;
+    }
+
+    .card p {
+        font-size: 15px;
+        color: #555;
+        line-height: 1.6;
+    }
+
+    /* Animations */
+    @keyframes spin {
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+    @keyframes float {
+        0%, 100% {
+            transform: translateY(0) scale(1);
+        }
+        50% {
+            transform: translateY(-10px) scale(1.03);
+        }
+    }
+</style>
+</head>
+
+<body>
+<audio id="bg-music" autoplay loop>
+    <source src="will.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    const music = document.getElementById("bg-music");
+
+    // Try to play immediately
+    music.volume = 0.4;
+
+    const playMusic = () => {
+        music.play().catch(() => {});
+        document.removeEventListener("click", playMusic);
+    };
+
+    // Play after first user interaction if blocked
+    document.addEventListener("click", playMusic);
+</script>
+
+<a href="missing.html" style="text-decoration: none;">
+    <div class="card-wrapper">
+        <div class="card">
+            <h2>Missing</h2>
+            <p>
+                Missing someone is feeling their presence
+                even when they are far away.
+            </p>
+        </div>
+    </div>
+</a>
+</div>
+
+</body>
+</html>

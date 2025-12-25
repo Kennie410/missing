@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Missing</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        min-height: 100vh;
+        overflow-x: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #ffc0d9;
+    }
+
+    /* 🎥 Background Video */
+    .bg-video {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: -3;
+        opacity: 0.35;
+    }
+
+    /* Pink overlay for readability */
+    .overlay {
+        position: fixed;
+        inset: 0;
+        background: linear-gradient(135deg, #ffc0d9, #ffe6f0);
+        opacity: 0.75;
+        z-index: -2;
+    }
+
+    /* Floating stars & hearts */
+    .floaters {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    .floater {
+        position: absolute;
+        bottom: -10%;
+        font-size: clamp(18px, 4vw, 26px);
+        animation: floatUp linear infinite;
+        opacity: 0.85;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0); opacity: 0; }
+        10% { opacity: 1; }
+        100% { transform: translateY(-120vh); opacity: 0; }
+    }
+
+    /* 🔙 Back button */
+    .back-btn {
+        position: fixed;
+        top: 15px;
+        left: 15px;
+        background: #ff4da6;
+        color: #fff;
+        padding: 10px 16px;
+        border-radius: 25px;
+        text-decoration: none;
+        font-size: 14px;
+        z-index: 10;
+    }
+
+    /* Card wrapper */
+    .wrapper {
+        width: 100%;
+        max-width: 900px;
+        padding: 16px;
+        z-index: 2;
+    }
+
+    .card-wrapper {
+        position: relative;
+        border-radius: 18px;
+        overflow: hidden;
+    }
+
+    .card-wrapper::before {
+        content: "";
+        position: absolute;
+        inset: -6px;
+        background: conic-gradient(
+            from 0deg,
+            #ff0066,
+            #ffb3d9,
+            #ffffff,
+            #ff80bf,
+            #ff0066
+        );
+        animation: spin 3s linear infinite;
+    }
+
+    .card-wrapper::after {
+        content: "";
+        position: absolute;
+        inset: 6px;
+        background: #ffffff;
+        border-radius: 14px;
+        z-index: 0;
+    }
+
+    .card {
+        position: relative;
+        z-index: 1;
+        padding: clamp(18px, 4vw, 32px);
+        line-height: 1.8;
+        color: #333;
+    }
+
+    .card h1 {
+        text-align: center;
+        color: #ff2f92;
+        font-size: clamp(24px, 6vw, 34px);
+        margin-top: 0;
+    }
+
+    .typing {
+        white-space: pre-line;
+        font-size: clamp(14px, 4vw, 16px);
+        border-right: 2px solid #ff2f92;
+        animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+        50% { border-color: transparent; }
+    }
+
+    @keyframes spin {
+        100% { transform: rotate(360deg); }
+    }
+
+    /* 📱 Mobile tweaks */
+    @media (max-width: 600px) {
+        .back-btn {
+            padding: 8px 14px;
+            font-size: 13px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- 🎥 Background Video -->
+<video class="bg-video" autoplay muted loop playsinline>
+    <source src="bg.mp4" type="video/mp4">
+</video>
+<div class="overlay"></div>
+
+<!-- 🔙 Back -->
+<a href="index.html" class="back-btn">← Back</a>
+
+<!-- 🎶 Background Music -->
+<audio id="bg-music" loop>
+    <source src="will.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    const music = document.getElementById("bg-music");
+    music.volume = 0;
+    music.play().catch(()=>{});
+
+    let vol = 0;
+    const fade = setInterval(() => {
+        if (vol < 0.4) {
+            vol += 0.01;
+            music.volume = vol;
+        } else clearInterval(fade);
+    }, 200);
+</script>
+
+<!-- 🌙 Hearts & Stars -->
+<div class="floaters">
+    <div class="floater" style="left:5%; animation-duration:12s;">❤️</div>
+    <div class="floater" style="left:15%; animation-duration:16s;">🌙</div>
+    <div class="floater" style="left:25%; animation-duration:14s;">⭐</div>
+    <div class="floater" style="left:35%; animation-duration:18s;">💖</div>
+    <div class="floater" style="left:45%; animation-duration:13s;">✨</div>
+    <div class="floater" style="left:55%; animation-duration:17s;">💕</div>
+    <div class="floater" style="left:65%; animation-duration:15s;">⭐</div>
+    <div class="floater" style="left:75%; animation-duration:19s;">🌙</div>
+    <div class="floater" style="left:85%; animation-duration:14s;">❤️</div>
+</div>
+
+<!-- 💌 Content -->
+<div class="wrapper">
+    <div class="card-wrapper">
+        <div class="card">
+            <h1>Missing</h1>
+            <div id="text" class="typing"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+const message = `I never saw myself loving someone the way I love you and I don't think I ever will.
+I have made peace with the fact that things take time, maybe it's not now, maybe it's not soon.
+
+Until then, I will keep holding on to the promise I made, that I will love you, no matter how far apart we are, and that is exactly how I feel about you.
+
+So here I am, still waiting, still hoping, because you are all I want. No matter how much time passes, no matter how many days turn into months, my heart will still beat for you.
+
+I wonder if you ever miss me the way I miss you. Some nights I look up to the sky, and think about how we are under the same stars.
+
+Even if the world puts us apart, even if fate has other plans, even if we never find our way back to each other, I want you to know my love for you is real and it will always be.`;
+
+let i = 0;
+const speed = 30;
+const textDiv = document.getElementById("text");
+
+function typeText() {
+    if (i < message.length) {
+        textDiv.textContent += message.charAt(i);
+        i++;
+        setTimeout(typeText, speed);
+    }
+}
+typeText();
+</script>
+
+</body>
+</html>
